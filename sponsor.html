@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a Sponsor — PAAGRICO × ASEAN</title>
+<style>
+:root{
+  --forest:#0F4A33;
+  --green:#2E8B57;
+  --leaf:#3AB568;
+  --gold:#F2B807;
+  --gold2:#FFD700;
+  --cream:#FFFBEB;
+  --ink:#333333;
+  --mut:#6B7B70;
+  --line:#D4DCC8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#E8F5E9,#FFFBEB);color:var(--ink);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+
+/* === HEADER (poster background) === */
+header{
+  color:#fff;text-align:center;padding:2.5rem 0 3.2rem;
+  background:
+    linear-gradient(180deg,rgba(15,74,51,.55) 0%,rgba(15,74,51,.92) 100%),
+    url('poster.jpg') center top / cover no-repeat;
+}
+.logo-wrapper{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 1rem;flex-wrap:wrap}
+.logo-wrapper img{
+  width:88px;height:88px;object-fit:contain;
+  background:#fff;border-radius:50%;padding:7px;
+  border:3px solid var(--gold);
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.divider-line{width:1px;height:50px;background-color:rgba(255,255,255,.45)}
+.times-icon{font-size:1.2rem;font-weight:600;color:var(--gold2)}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:.8rem 0;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.season{display:inline-block;background:var(--gold);color:var(--forest);font-weight:800;padding:.4rem 1.4rem;border-radius:99px;margin:.6rem 0;font-size:1.1rem}
+.tag{opacity:.95;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+/* === NAVIGATION === */
+nav{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-top:-1rem;border-radius:50px;max-width:900px;margin:-1rem auto 2rem;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.nav-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem 1rem}
+.nav-menu a{padding:.6rem 1.1rem;border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .25s ease}
+.nav-menu a.btn-sponsor{background:var(--gold);color:var(--forest);font-weight:700}
+.nav-menu a.btn-sponsor:hover{background:var(--gold2)}
+.nav-menu a.link-nav{color:var(--forest)}
+.nav-menu a.link-nav:hover{background:var(--cream)}
+@media(max-width:580px){.nav-menu a{padding:.5rem .85rem;font-size:.9rem}}
+
+main{margin-top:2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.8rem;box-shadow:0 6px 20px rgba(11,61,46,.08);margin-bottom:1.5rem}
+h2{color:var(--forest);font-size:1.6rem;margin-bottom:1rem}
+h2::after{content:"";display:block;width:50px;height:3px;background:var(--gold);margin-top:.3rem}
+.hint{font-size:.9rem;color:var(--mut);margin-top:.5rem}
+/* === CONTACT POPUP === */
+.popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s ease}
+.popup-overlay.show{opacity:1;visibility:visible}
+.popup-box{background:#fff;border-radius:20px;padding:2rem;max-width:420px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,0.2);transform:scale(0.9);transition:transform 0.3s ease;text-align:center}
+.popup-overlay.show .popup-box{transform:scale(1)}
+.popup-box h3{color:#0F4A33;font-size:1.4rem;margin-bottom:1.2rem}
+.popup-box .contact-item{padding:1rem;background:#FFFBEB;border-radius:12px;margin-bottom:.8rem;text-align:left}
+.popup-box .contact-item strong{color:#0F4A33;display:block;font-size:1rem;margin-bottom:.3rem}
+.popup-box .contact-item span{color:#2E8B57;font-size:1.05rem;font-weight:600}
+.popup-close{margin-top:1rem;padding:.7rem 2rem;background:#F2B807;color:#0F4A33;border:none;border-radius:30px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s}
+.popup-close:hover{background:#FFD700}
+
+
+/* === SPONSORSHIP CARDS === */
+.sponsors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1.5rem}
+.sponsor-card{border-radius:14px;padding:1.6rem;position:relative;overflow:hidden}
+.sponsor-card h3{font-size:1.25rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.sponsor-card ul{list-style:none;padding:0;margin:1rem 0}
+.sponsor-card li{padding:.4rem 0;border-bottom:1px dashed rgba(255,255,255,.2);font-size:.92rem}
+.sponsor-card li:before{content:"✓";margin-right:.5rem;font-weight:700}
+.price-tag{font-size:1.8rem;font-weight:800;margin:.6rem 0}
+.sponsor-btn{display:inline-block;padding:.65rem 1.4rem;border-radius:8px;font-weight:700;text-decoration:none;margin-top:1rem;border:0;cursor:pointer;transition:opacity .2s}
+.sponsor-btn:hover{opacity:.9}
+
+.gold{background:linear-gradient(135deg,#F1C84B,#D4A017);color:#4A3800;border:2px solid #B8860B}
+.silver{background:linear-gradient(135deg,#E2E8F0,#94A3B8);color:#2A3335;border:2px solid #7A8B8F}
+.bronze{background:linear-gradient(135deg,#E8C9A0,#B87333);color:#4A2E1A;border:2px solid #96542C}
+.gold .sponsor-btn{background:#4A3800;color:#FFE55C}
+.silver .sponsor-btn{background:#2A3335;color:#E2E8F0}
+.bronze .sponsor-btn{background:#4A2E1A;color:#F2D4B0}
+.asean-logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+
+}
+.paagrico-logo, .asean-logo {
+  width: 80px;        /* Make both exactly the same width */
+  height: 80px;       /* Same height too */
+  object-fit: contain;
+
+
+}
+.singphil-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+
+}
+.nav-menu button.contact-btn{padding:.6rem 1.1rem;border-radius:30px;background:#3AB568;color:#fff;border:none;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .25s ease}
+.nav-menu button.contact-btn:hover{background:#2E8B57
+}
+
+footer{background:var(--forest);color:#cfe3d8;text-align:center;padding:1.5rem 1rem;font-size:.88rem;margin-top:2rem}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+<div class="logo-wrapper">
+  <img src="paagrico.jpg" alt="PAAGRICO" class="paagrico-logo">
+  <span class="divider-line"></span>
+  <span class="times-icon">×</span>
+  <span class="divider-line"></span>
+  <img src="asean.jpg" alt="ASEAN Sports and Events Inc." class="asean-logo">
+<span class="divider-line"></span>
+  <span class="times-icon">×</span>
+  <span class="divider-line"></span>
+  <img src="singphil.jpg" alt="ASEAN Sports and Events Inc." class="singphil-logo">
+</div>
+
+<h1>Become a Sponsor</h1>
+<div class="season">Partner with Us</div>
+<p class="tag">Reach players, spectators, and audiences across the ASEAN region</p>
+</div>
+</header>
+
+<nav>
+
+  <div class="nav-menu">
+    <a href="index.html" class="link-nav">🟢 REGISTER NOW</a>
+    <a href="sponsor.html" class="btn-sponsor active">🤝 Become a Sponsor</a>
+    <a href="prizes.html" class="link-nav">🏅 Prizes & Awards</a>
+    <a href="participants.html" class="link-nav">👥 Participants</a>
+	<button class="contact-btn" id="contactBtn">📞 Contact Us</button>
+  </div>
+</nav>
+<!-- === CONTACT POPUP === -->
+<div id="contactPopup" class="popup-overlay">
+  <div class="popup-box">
+    <h3>📞 Contact Persons</h3>
+    <div class="contact-item">
+      <strong>Ms. Almira</strong>
+      <span>📱 0977-467-3966</span>
+    </div>
+    <div class="contact-item">
+      <strong>Ms. Honey</strong>
+      <span>📱 09XX-XXX-XXXX</span>
+    </div>
+    <button class="popup-close" id="closePopup">Close</button>
+  </div>
+</div>
+
+
+<main class="wrap">
+<section class="card">
+<h2>Sponsorship Packages</h2>
+<p>Partner with the PAAGRICO × ASEAN International Pickleball Tournament and showcase your brand to a growing community across Southeast Asia. All inquiries welcome — we can customize a package for you!</p>
+
+<div class="sponsors-grid">
+  <div class="sponsor-card gold">
+    <h3>🥇 GOLD SPONSOR</h3>
+    <div class="price-tag">₱100,000</div>
+    <ul>
+      <li>Logo on event website & all social media</li>
+      <li>Main stage banner & opening ceremony mention</li>
+      <li>Speaking slot during opening program</li>
+      <li>Booth space at venue entrance</li>
+      <li>Featured in press releases</li>
+      <li>Complimentary team entry</li>
+    </ul>
+    <a href="mailto:info@paagrico-aseanpickleball.org?subject=Gold%20Sponsorship%20Inquiry" class="sponsor-btn">Inquire Now →</a>
+  </div>
+
+  <div class="sponsor-card silver">
+    <h3>🥈 SILVER SPONSOR</h3>
+    <div class="price-tag">₱50,000</div>
+    <ul>
+      <li>Logo on event website & social media</li>
+      <li>Venue banner placement</li>
+      <li>Acknowledgment during opening ceremony</li>
+      <li>Leaflet distribution at registration</li>
+      <li>Social media shout-outs</li>
+    </ul>
+    <a href="mailto:info@paagrico-aseanpickleball.org?subject=Silver%20Sponsorship%20Inquiry" class="sponsor-btn">Inquire Now →</a>
+  </div>
+
+  <div class="sponsor-card bronze">
+    <h3>🥉 BRONZE SPONSOR</h3>
+    <div class="price-tag">₱25,000</div>
+    <ul>
+      <li>Logo on website sponsors page</li>
+      <li>Acknowledgment in program</li>
+      <li>Social media thank-you post</li>
+      <li>Name listed on back of shirts</li>
+    </ul>
+    <a href="mailto:info@paagrico-aseanpickleball.org?subject=Bronze%20Sponsorship%20Inquiry" class="sponsor-btn">Inquire Now →</a>
+  </div>
+</div>
+
+<p style="text-align:center;margin-top:2rem;padding:1rem;background:var(--cream);border-radius:8px;">
+<strong>Custom packages available!</strong> Email us at:<br>
+📧 <a href="mailto:info@paagrico-aseanpickleball.org" style="color:var(--green);font-weight:600">info@paagrico-aseanpickleball.org</a>
+</p>
+</section>
+</main>
+
+<footer>
+<p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p>
+<p>© 2026 PAAGRICO. All rights reserved.</p>
+</footer>
+<script>
+// === CONTACT POPUP ===
+const contactBtn = document.getElementById('contactBtn');
+const contactPopup = document.getElementById('contactPopup');
+const closePopup = document.getElementById('closePopup');
+
+contactBtn.addEventListener('click', () => {
+  contactPopup.classList.add('show');
+});
+
+closePopup.addEventListener('click', () => {
+  contactPopup.classList.remove('show');
+});
+
+contactPopup.addEventListener('click', (e) => {
+  if (e.target === contactPopup) {
+    contactPopup.classList.remove('show');
+  }
+});
+</script>
+
+</body>
+</html>

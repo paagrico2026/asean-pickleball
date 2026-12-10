@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prizes &amp; Awards — PAAGRICO × ASEAN</title>
+<style>
+:root{--forest:#0B3D2E;--deep:#062a1f;--green:#1B7F4B;--gold:#D4A017;--gold2:#F1C84B;--cream:#FAF6EA;--ink:#14261E;--serif:Georgia,'Palatino Linotype','Times New Roman',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--deep);color:var(--ink);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+
+/* HEADER */
+header{color:#fff;text-align:center;padding:2.5rem 0 3.2rem;
+  background:linear-gradient(180deg,rgba(15,74,51,.55),rgba(15,74,51,.92)),url('poster.jpg') center top/cover no-repeat}
+.logo-wrapper{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 1rem;flex-wrap:wrap}
+.logo-wrapper img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.divider-line{width:1px;height:50px;background:rgba(255,255,255,.45)}
+.times-icon{font-size:1.2rem;font-weight:600;color:var(--gold2)}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.8rem 0;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.season{display:inline-block;background:var(--gold);color:var(--forest);font-weight:800;padding:.4rem 1.4rem;border-radius:99px;margin:.6rem 0;font-size:1.05rem}
+.tag{opacity:.95;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+
+/* NAV */
+nav{background:#fff;position:sticky;top:0;z-index:100;border-radius:50px;max-width:900px;margin:-1.6rem auto 0;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.nav-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem 1rem}
+.nav-menu a{padding:.6rem 1.1rem;border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .25s}
+.nav-menu a.btn-prizes{background:var(--gold);color:var(--forest);font-weight:700}
+.nav-menu a.link-nav{color:var(--forest)}
+.nav-menu a.link-nav:hover{background:var(--cream)}
+.nav-menu button.contact-btn{padding:.6rem 1.1rem;border-radius:30px;background:#3AB568;color:#fff;border:none;font-weight:600;font-size:.95rem;cursor:pointer}
+.nav-menu button.contact-btn:hover{background:#2E8B57}
+@media(max-width:580px){.nav-menu a{padding:.5rem .85rem;font-size:.9rem}}
+
+/* STAGE */
+.stage{background:radial-gradient(ellipse at 50% 0,#14754f 0,var(--forest) 45%,var(--deep) 100%);padding:3.5rem 0 4rem}
+.eyebrow{text-align:center;color:var(--gold2);letter-spacing:.35em;font-size:.78rem;font-weight:700;text-transform:uppercase}
+.title{font-family:var(--serif);text-align:center;color:#fff;font-size:clamp(1.7rem,4vw,2.4rem);margin:.4rem 0}
+.orn{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.6rem auto 2rem;color:var(--gold2)}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.orn::after{transform:scaleX(-1)}
+
+/* GRAND CHAMPION */
+.grand{position:relative;text-align:center;color:#fff;border-radius:22px;padding:2.6rem 1.5rem;margin-bottom:3rem;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid rgba(241,200,75,.55);box-shadow:0 0 0 6px rgba(241,200,75,.07),0 20px 50px rgba(0,0,0,.35)}
+.grand svg.cup{width:84px;height:84px;margin-bottom:.6rem;filter:drop-shadow(0 6px 14px rgba(241,200,75,.45))}
+.grand h3{font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--gold2);letter-spacing:.06em}
+.grand .trip{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3vw,1.5rem);margin:.5rem 0}
+.grand p{max-width:640px;margin:.6rem auto 0;color:#dbeae1;font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.1rem}
+.chips span{border:1px solid rgba(241,200,75,.6);color:var(--gold2);border-radius:99px;padding:.3rem .9rem;font-size:.82rem;letter-spacing:.04em}
+
+/* PODIUM */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:1.1rem;align-items:end}
+.place{border-radius:18px 18px 0 0;text-align:center;padding:1.6rem 1rem 1.4rem;color:var(--ink);position:relative}
+.place svg{width:64px;height:78px}
+.place .lbl{font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:1.05rem;margin:.4rem 0 .2rem}
+.place .amt{font-family:var(--serif);font-size:1.7rem;font-weight:700}
+.place .sub{font-size:.88rem;opacity:.85}
+.p1{background:linear-gradient(180deg,#FFF3B0,#F1C84B 55%,#D4A017);min-height:340px;box-shadow:0 14px 40px rgba(241,200,75,.35)}
+.p2{background:linear-gradient(180deg,#F4F7FA,#CBD5E1 60%,#9AA9BC);min-height:290px}
+.p3{background:linear-gradient(180deg,#FBE3CC,#E2A878 60%,#B87333);min-height:260px}
+.step{font-family:var(--serif);font-size:3.2rem;font-weight:700;opacity:.28;margin-top:.4rem;line-height:1}
+.fourth{margin:1.4rem auto 0;max-width:420px;text-align:center;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:1.2rem;background:rgba(255,255,255,.05)}
+.fourth .lbl{font-family:var(--serif);letter-spacing:.08em;color:var(--gold2);font-weight:700}
+.fourth .amt{font-family:var(--serif);font-size:1.5rem}
+@media(max-width:700px){.podium{grid-template-columns:1fr}.p1{order:1;min-height:0}.p2{order:2;min-height:0}.p3{order:3;min-height:0}.place{border-radius:18px}.step{display:none}}
+
+/* ALL PARTICIPANTS */
+.everyone{margin-top:2.6rem;text-align:center;color:#fff;border-top:1px solid rgba(241,200,75,.4);border-bottom:1px solid rgba(241,200,75,.4);padding:1.3rem 1rem}
+.everyone b{font-family:var(--serif);color:var(--gold2);letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;display:block;margin-bottom:.3rem}
+
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;visibility:hidden;transition:all .3s}
+.popup-overlay.show{opacity:1;visibility:visible}
+.popup-box{background:#fff;border-radius:20px;padding:2rem;max-width:420px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,.2);text-align:center}
+.popup-box h3{color:#0F4A33;font-size:1.4rem;margin-bottom:1.2rem}
+.contact-item{padding:1rem;background:#FFFBEB;border-radius:12px;margin-bottom:.8rem;text-align:left}
+.contact-item strong{color:#0F4A33;display:block;margin-bottom:.3rem}
+.contact-item span{color:#2E8B57;font-size:1.05rem;font-weight:600}
+.popup-close{margin-top:1rem;padding:.7rem 2rem;background:#F2B807;color:#0F4A33;border:none;border-radius:30px;font-weight:700;cursor:pointer}
+footer{background:var(--deep);color:#cfe3d8;text-align:center;padding:1.6rem 1rem;font-size:.88rem;border-top:3px solid var(--gold)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".5" stop-color="#F1C84B"/><stop offset="1" stop-color="#B8860B"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C5CFDB"/><stop offset="1" stop-color="#7F8EA3"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C9A0"/><stop offset=".5" stop-color="#CD7F32"/><stop offset="1" stop-color="#8A4B14"/></linearGradient>
+</defs></svg>
+
+<header>
+<div class="wrap">
+<div class="logo-wrapper">
+  <img src="paagrico.jpg" alt="PAAGRICO">
+  <span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
+  <img src="asean.jpg" alt="ASEAN Sports and Events Inc.">
+  <span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
+  <img src="singphil.jpg" alt="Singapore Philippines">
+</div>
+<h1>Prizes &amp; Awards</h1>
+<div class="season">Season 1 — Da Nang, Vietnam</div>
+<p class="tag">Celebrating excellence across the ASEAN region</p>
+</div>
+</header>
+
+<nav>
+<div class="nav-menu">
+  <a href="index.html" class="link-nav">🟢 REGISTER NOW</a>
+  <a href="sponsor.html" class="link-nav">🤝 Become a Sponsor</a>
+  <a href="prizes.html" class="btn-prizes">🏅 Prizes &amp; Awards</a>
+  <a href="participants.html" class="link-nav">👥 Participants</a>
+  <button class="contact-btn" id="contactBtn">📞 Contact Us</button>
+</div>
+</nav>
+
+<div id="contactPopup" class="popup-overlay">
+  <div class="popup-box">
+    <h3>📞 Contact Persons</h3>
+    <div class="contact-item"><strong>Ms. Almira</strong><span>📱 0977-467-3966</span></div>
+    <div class="contact-item"><strong>Ms. Honey</strong><span>📱 09XX-XXX-XXXX</span></div>
+    <button class="popup-close" id="closePopup">Close</button>
+  </div>
+</div>
+
+<section class="stage"><div class="wrap">
+  <div class="eyebrow">Season 1 · Road to Da Nang</div>
+  <h2 class="title">The Road to Glory</h2>
+  <div class="orn">✦</div>
+
+  <div class="grand">
+    <svg class="cup" viewBox="0 0 100 100"><path d="M28 14h44v22c0 17-10 28-22 28S28 53 28 36Z" fill="url(#gG)"/><path d="M28 22H14c0 16 6 25 17 28M72 22h14c0 16-6 25-17 28" fill="none" stroke="url(#gG)" stroke-width="5" stroke-linecap="round"/><rect x="44" y="62" width="12" height="14" fill="url(#gG)"/><rect x="30" y="76" width="40" height="9" rx="3" fill="url(#gG)"/><path d="M50 24l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#0B3D2E" opacity=".35"/></svg>
+    <h3>GRAND CHAMPION</h3>
+    <div class="trip">A trip for two to Da Nang, Vietnam</div>
+    <p>Round-trip airfare (Manila → Da Nang) and 4 nights’ accommodation, crowned with the Tournament Trophy and Champion Certificates.</p>
+    <div class="chips"><span>✈ Round-trip airfare</span><span>🏨 4 nights stay</span><span>🏆 Trophy</span><span>📜 Certificates</span></div>
+  </div>
+
+  <h2 class="title" style="font-size:1.6rem">Tournament Awards</h2>
+  <div class="orn">✦</div>
+
+  <div class="podium">
+    <div class="place p2">
+      <svg viewBox="0 0 64 78"><path d="M16 0l16 28 16-28" fill="#3B82F6" opacity=".85"/><circle cx="32" cy="48" r="24" fill="url(#gS)" stroke="#fff" stroke-width="2"/><text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#5B6B80">2</text></svg>
+      <div class="lbl">2nd RUNNER-UP</div>
+      <div class="amt">₱15,000</div>
+      <div class="sub">Cash + Medals + Certificates</div>
+      <div class="step">II</div>
+    </div>
+    <div class="place p1">
+      <svg viewBox="0 0 64 78"><path d="M16 0l16 28 16-28" fill="#0B3D2E" opacity=".85"/><circle cx="32" cy="48" r="24" fill="url(#gG)" stroke="#FFF8D6" stroke-width="2"/><text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#7A5A00">1</text></svg>
+      <div class="lbl">CHAMPION</div>
+      <div class="amt" style="font-size:1.25rem">Trip to Da Nang, Vietnam</div>
+      <div class="sub">+ Trophy + Certificates</div>
+      <div class="step">I</div>
+    </div>
+    <div class="place p3">
+      <svg viewBox="0 0 64 78"><path d="M16 0l16 28 16-28" fill="#3B82F6" opacity=".85"/><circle cx="32" cy="48" r="24" fill="url(#gB)" stroke="#F6D9BE" stroke-width="2"/><text x="32" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#5A300C">3</text></svg>
+      <div class="lbl">3rd RUNNER-UP</div>
+      <div class="amt">₱10,000</div>
+      <div class="sub">Cash + Medals + Certificates</div>
+      <div class="step">III</div>
+    </div>
+  </div>
+
+  <div class="fourth">
+    <div class="lbl">4th PLACE</div>
+    <div class="amt">₱5,000</div>
+    <div class="sub">Cash + Certificates</div>
+  </div>
+
+  <div class="everyone"><b>All Participants Receive</b>Official tournament shirt · Participation certificate · Souvenir item</div>
+</div></section>
+
+<footer>
+<p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p>
+<p>© 2026 PAAGRICO. All rights reserved.</p>
+</footer>
+
+<script>
+const cb=document.getElementById('contactBtn'),cp=document.getElementById('contactPopup');
+cb.onclick=()=>cp.classList.add('show');
+document.getElementById('closePopup').onclick=()=>cp.classList.remove('show');
+cp.onclick=e=>{if(e.target===cp)cp.classList.remove('show')};
+</script>
+</body>
+</html>

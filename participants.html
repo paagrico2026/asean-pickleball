@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participants &amp; Match Brackets — PAAGRICO × ASEAN</title>
+<style>
+:root{--forest:#0B3D2E;--deep:#062a1f;--gold:#D4A017;--gold2:#F1C84B;--cream:#FAF6EA;--serif:Georgia,'Palatino Linotype',serif;--led:#FFE600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--deep);color:#fff;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+header{text-align:center;padding:2.5rem 0 3.2rem;background:linear-gradient(180deg,rgba(15,74,51,.55),rgba(15,74,51,.92)),url('poster.jpg') center top/cover no-repeat}
+.logo-wrapper{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 1rem;flex-wrap:wrap}
+.logo-wrapper img{width:88px;height:88px;object-fit:contain;background:#fff;border-radius:50%;padding:7px;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.divider-line{width:1px;height:50px;background:rgba(255,255,255,.45)}.times-icon{font-size:1.2rem;font-weight:600;color:var(--gold2)}
+h1{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:.8rem 0;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.season{display:inline-block;background:var(--gold);color:var(--forest);font-weight:800;padding:.4rem 1.4rem;border-radius:99px;margin:.6rem 0}
+.tag{opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+nav{background:#fff;position:sticky;top:0;z-index:100;border-radius:50px;max-width:900px;margin:-1.6rem auto 0;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.nav-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem 1rem}
+.nav-menu a{padding:.6rem 1.1rem;border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--forest)}
+.nav-menu a:hover{background:var(--cream)}.nav-menu a.on{background:var(--gold);font-weight:700}
+.contact-btn{padding:.6rem 1.1rem;border-radius:30px;background:#3AB568;color:#fff;border:none;font-weight:600;font-size:.95rem;cursor:pointer}
+@media(max-width:580px){.nav-menu a{padding:.5rem .8rem;font-size:.9rem}}
+.stage{background:radial-gradient(ellipse at 50% 0,#14754f 0,var(--forest) 45%,var(--deep) 100%);padding:3rem 0 4rem;min-height:70vh}
+.eyebrow{text-align:center;color:var(--gold2);letter-spacing:.35em;font-size:.78rem;font-weight:700;text-transform:uppercase}
+.title{font-family:var(--serif);text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);margin:.3rem 0 .5rem}
+.meter{max-width:420px;margin:.8rem auto 1.6rem;text-align:center}
+.meter b{font-family:var(--serif);font-size:2.2rem;color:var(--gold2)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:.4rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .6s}
+.tabs{display:flex;justify-content:center;gap:.5rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.tabs button,.rounds button{background:transparent;color:#dbeae1;border:1px solid rgba(241,200,75,.45);border-radius:99px;padding:.5rem 1.2rem;font-weight:600;cursor:pointer;font-size:.92rem}
+.tabs button.on,.rounds button.on{background:var(--gold2);color:var(--forest);border-color:var(--gold2)}
+.rounds{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
+.rounds button{padding:.35rem .9rem;font-size:.82rem}
+.pane{display:none}.pane.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem}
+.tc{display:flex;gap:.8rem;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(241,200,75,.3);border-radius:14px;padding:.9rem}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--forest);background:linear-gradient(135deg,#FFF3B0,#D4A017)}
+.tc small{display:block;color:#b9d3c4;font-size:.78rem}
+.empty{text-align:center;color:#b9d3c4;padding:2rem;border:1px dashed rgba(241,200,75,.4);border-radius:14px}
+.empty a{color:var(--gold2)}
+/* SCOREBOARD */
+.board{background:#050b08;border:1px solid var(--gold);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.bh{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.14em;color:var(--gold2);text-transform:uppercase;margin-bottom:.6rem}
+.pill{border-radius:99px;padding:.15rem .7rem;font-weight:700;font-size:.68rem;letter-spacing:.08em}
+.s-final{background:var(--gold2);color:var(--forest)}.s-up{background:#1f6f4d;color:#fff}.s-wait{background:#333;color:#aaa}
+.row{display:flex;align-items:center;gap:.7rem;padding:.55rem .6rem;border-radius:10px;border:1px solid transparent}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid #3b5a4a}
+.nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;font-weight:400;font-size:.72rem;color:#8fb09f}
+.sc{font-family:'Courier New',monospace;font-weight:700;font-size:1.9rem;min-width:62px;text-align:center;color:var(--led);background:#000;border-radius:8px;padding:0 .4rem;text-shadow:0 0 10px rgba(255,230,0,.6)}
+.vs{text-align:center;font-size:.7rem;letter-spacing:.3em;color:#6f8f7e;margin:.1rem 0}
+.row.win{background:linear-gradient(90deg,rgba(241,200,75,.22),transparent);border-color:rgba(241,200,75,.7)}
+.row.win .dot{background:var(--led);border-color:var(--led);box-shadow:0 0 8px var(--led)}
+.row.lose{opacity:.55}.row.lose .sc{color:#a58f00;text-shadow:none}
+.tag2{flex:none;font-size:.62rem;font-weight:800;letter-spacing:.08em;border-radius:6px;padding:.1rem .45rem}
+.tw{background:var(--gold2);color:var(--forest)}.tl{background:#7a2b2b;color:#ffd9d9}
+.adm{display:none;gap:.4rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}
+body.org .adm{display:flex}
+.adm input{width:64px;padding:.35rem;border-radius:6px;border:1px solid #3b5a4a;background:#0c1a14;color:#fff;font:inherit}
+.adm button{background:var(--gold2);color:var(--forest);border:0;border-radius:6px;padding:.35rem .8rem;font-weight:700;cursor:pointer}
+.adm button.x{background:transparent;color:#b9d3c4;border:1px solid #3b5a4a}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.1rem}
+.note{text-align:center;color:#b9d3c4;font-size:.85rem;margin-bottom:1rem}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:rgba(122,43,43,.25);border:1px solid rgba(255,160,160,.4);border-radius:14px;padding:.9rem 1.1rem}
+.wc.ok{background:rgba(31,111,77,.3);border-color:rgba(120,230,170,.5)}
+.wc a{background:var(--gold2);color:var(--forest);text-decoration:none;font-weight:700;border-radius:99px;padding:.4rem 1rem;font-size:.88rem}
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;visibility:hidden;transition:.3s}
+.popup-overlay.show{opacity:1;visibility:visible}
+.popup-box{background:#fff;color:#14261E;border-radius:20px;padding:2rem;max-width:420px;width:90%;text-align:center}
+.popup-box h3{color:#0F4A33;margin-bottom:1rem}.ci{padding:1rem;background:#FFFBEB;border-radius:12px;margin-bottom:.8rem;text-align:left}
+.ci strong{display:block;color:#0F4A33}.ci span{color:#2E8B57;font-weight:600}
+.popup-close{margin-top:1rem;padding:.7rem 2rem;background:#F2B807;color:#0F4A33;border:0;border-radius:30px;font-weight:700;cursor:pointer}
+footer{background:var(--deep);color:#cfe3d8;text-align:center;padding:1.6rem 1rem;font-size:.88rem;border-top:3px solid var(--gold)}
+footer button{background:none;border:0;color:#6f8f7e;cursor:pointer;font-size:.8rem;margin-top:.4rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo-wrapper">
+<img src="paagrico.jpg" alt="PAAGRICO"><span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
+<img src="asean.jpg" alt="ASEAN Sports and Events Inc."><span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
+<img src="singphil.jpg" alt="Singapore Philippines"></div>
+<h1>Participants &amp; Match Brackets</h1>
+<div class="season">64-Team Double Elimination</div>
+<p class="tag">Round of 64 — Road to Da Nang, Vietnam</p>
+</div></header>
+
+<nav><div class="nav-menu">
+<a href="index.html">🟢 REGISTER NOW</a><a href="sponsor.html">🤝 Become a Sponsor</a><a href="prizes.html">🏅 Prizes &amp; Awards</a><a href="participants.html" class="on">👥 Participants</a>
+<button class="contact-btn" id="contactBtn">📞 Contact Us</button></div></nav>
+
+<div id="contactPopup" class="popup-overlay"><div class="popup-box"><h3>📞 Contact Persons</h3>
+<div class="ci"><strong>Ms. Almira</strong><span>📱 0977-467-3966</span></div>
+<div class="ci"><strong>Ms. Honey</strong><span>📱 09XX-XXX-XXXX</span></div>
+<button class="popup-close" id="closePopup">Close</button></div></div>
+
+<section class="stage"><div class="wrap">
+<div class="eyebrow">Season 1 · Live Board</div>
+<h2 class="title">The Contenders</h2>
+<div class="meter"><b id="cnt">0</b> <span>/ 64 teams registered</span><div class="bar"><i id="bar"></i></div></div>
+<div class="tabs"><button class="on" data-p="teams">Teams</button><button data-p="boards">Match Board</button><button data-p="wild">Wild Card</button></div>
+
+<div class="pane on" id="teams"><div class="grid" id="tl"></div></div>
+
+<div class="pane" id="boards">
+<div class="rounds" id="rounds"></div>
+<p class="note" id="rnote"></p>
+<div class="boards" id="mb"></div></div>
+
+<div class="pane" id="wild">
+<p class="note">Lost a match? Your tournament isn’t over — go to <b>Register → Wild Card</b>, enter your original Team Code and register again.</p>
+<div class="grid" style="grid-template-columns:1fr" id="wl"></div></div>
+</div></section>
+
+<footer><p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p><p>© 2026 PAAGRICO. All rights reserved.</p>
+<button id="orgBtn">Organizer</button></footer>
+
+<script>
+const ADMIN_PIN='paagrico2027'; // change this
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let teams=load('paag_teams',[]),results=load('paag_results',{}),round=0;
+const main=teams.filter(t=>!t.wild);
+const RN=['Round of 64','Round of 32','Round of 16','Quarterfinals','Semifinals','Final'],CN=[32,16,8,4,2,1];
+function slot(r,m,s){return r===0?(main[m*2+s]||null):winner(r-1,m*2+s)}
+function pair(r,m){return[slot(r,m,0),slot(r,m,1)]}
+function winner(r,m){const x=results[r+'-'+m];if(!x)return null;const[a,b]=pair(r,m);return x.a>x.b?a:x.b>x.a?b:null}
+const ini=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+
+function drawTeams(){
+ $('cnt').textContent=main.length;$('bar').style.width=Math.min(100,main.length/64*100)+'%';
+ $('tl').innerHTML=teams.length?teams.map((t,i)=>`<div class="tc"><div class="av">${esc(ini(t.team))}</div><div><b>${t.wild?'':'#'+(main.indexOf(t)+1)+' — '}${esc(t.team)}</b>${t.wild?' <span class="tag2 tw">WILD CARD</span>':''}<small>${esc(t.country)} · ${esc(t.code)}</small></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">No teams yet. <a href="index.html">Be the first to register →</a></div>';
+}
+function row(t,x,side,w){
+ const lose=w&&t&&w!==t,win=w&&w===t;
+ const sc=x?(side?x.b:x.a):'–';
+ return `<div class="row ${win?'win':''} ${lose?'lose':''}"><span class="dot"></span><div class="nm">${t?esc(t.team):'To be decided'}<small>${t?esc(t.country):'Awaiting winner'}</small></div>${win?'<span class="tag2 tw">WINNER</span>':''}${lose?'<span class="tag2 tl">→ WILD CARD</span>':''}<div class="sc">${sc}</div></div>`;
+}
+function drawBoards(){
+ $('rounds').innerHTML=RN.map((n,i)=>`<button class="${i===round?'on':''}" onclick="round=${i};drawBoards()">${n}</button>`).join('');
+ $('rnote').textContent=round===0?'Bracket A: matches 1–16 · Bracket B: matches 17–32':'Winners advance automatically from the previous round.';
+ let h='';
+ for(let m=0;m<CN[round];m++){
+  const[a,b]=pair(round,m),x=results[round+'-'+m],w=winner(round,m);
+  const st=w?['FINAL','s-final']:(a&&b?['UPCOMING','s-up']:['WAITING','s-wait']);
+  const br=round===0?(m<16?'Bracket A':'Bracket B'):'';
+  h+=`<div class="board"><div class="bh"><span>Match ${String(m+1).padStart(2,'0')} ${br?'· '+br:''}</span><span class="pill ${st[1]}">${st[0]}</span></div>${row(a,x,0,w)}<div class="vs">VS</div>${row(b,x,1,w)}
+  ${a&&b?`<div class="adm"><input type="number" min="0" id="a${m}" placeholder="${esc(a.team).slice(0,6)}" value="${x?x.a:''}"><input type="number" min="0" id="b${m}" placeholder="${esc(b.team).slice(0,6)}" value="${x?x.b:''}"><button onclick="save(${m})">Save</button><button class="x" onclick="clr(${m})">Clear</button></div>`:''}</div>`;
+ }
+ $('mb').innerHTML=h;
+}
+function save(m){const a=+$('a'+m).value,b=+$('b'+m).value;if($('a'+m).value===''||$('b'+m).value===''||a===b){alert('Enter both scores (no ties).');return}
+ results[round+'-'+m]={a,b};localStorage.setItem('paag_results',JSON.stringify(results));drawBoards();drawWild()}
+function clr(m){delete results[round+'-'+m];localStorage.setItem('paag_results',JSON.stringify(results));drawBoards();drawWild()}
+function drawWild(){
+ const out=[];
+ CN.forEach((c,r)=>{for(let m=0;m<c;m++){const w=winner(r,m);if(!w)continue;const[a,b]=pair(r,m);out.push({t:w===a?b:a,r:RN[r]})}});
+ $('wl').innerHTML=out.length?out.map(o=>{const re=teams.some(t=>t.wild&&t.oldCode===o.t.code);
+  return `<div class="wc ${re?'ok':''}"><div><b>${esc(o.t.team)}</b><small style="display:block;color:#d9c3c3">Eliminated in ${o.r} · Code ${esc(o.t.code)}</small></div>${re?'<span class="tag2 tw">RE-REGISTERED ✓</span>':'<a href="index.html">Register for Wild Card →</a>'}</div>`}).join(''):'<div class="empty">No eliminated teams yet. Teams that lose a match will appear here.</div>';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on')});
+$('orgBtn').onclick=()=>{if(document.body.classList.contains('org')){document.body.classList.remove('org');return}
+ if(prompt('Organizer passcode:')===ADMIN_PIN)document.body.classList.add('org')};
+const cp=$('contactPopup');$('contactBtn').onclick=()=>cp.classList.add('show');$('closePopup').onclick=()=>cp.classList.remove('show');cp.onclick=e=>{if(e.target===cp)cp.classList.remove('show')};
+drawTeams();drawBoards();drawWild();
+</script>
+</body>
+</html>
