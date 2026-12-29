@@ -2,547 +2,214 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASEAN Sports Pickle Ball Tournament</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASEAN Sports Pickle Ball Tournament | PAAGRICO</title>
+<meta name="description" content="Register your team for Season 1 — Road to Da Nang, Vietnam. A PAAGRICO partnership.">
 <style>
-:root{--forest:#0F4A33;--green:#2E8B57;--leaf:#3AB568;--gold:#F2B807;--gold2:#FFD700;--cream:#FFFBEB;--ink:#333;--mut:#6B7B70;--line:#D4DCC8}
+:root{--forest:#0B3D2E;--green:#1B7F4B;--leaf:#3AB568;--gold:#D4A017;--gold2:#F1C84B;--cream:#FAF6EA;--ink:#14261E;--mut:#5B6F64;--line:#E3DCC4;--serif:Georgia,'Palatino Linotype',serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#E8F5E9,#FFFBEB);color:var(--ink);line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:0 1.2rem}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem}
+section{padding:3rem 0}
+h2{font-family:var(--serif);color:var(--forest);font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin-bottom:.4rem}
+.lead{color:var(--mut);margin-bottom:1.6rem;max-width:620px}
+.eyebrow{color:var(--gold);letter-spacing:.25em;font-size:.75rem;font-weight:700;text-transform:uppercase;margin-bottom:.4rem}
 
-/* === HEADER (poster background) === */
-header{
-  color:#fff;text-align:center;padding:2.5rem 0 3.2rem;
-  background:
-    linear-gradient(180deg,rgba(15,74,51,.55) 0%,rgba(15,74,51,.92) 100%),
-    url('poster.jpg') center top / cover no-repeat;
+/* NAV */
+.top{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--forest);font-weight:800;letter-spacing:.04em}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold)}
+.links{display:flex;align-items:center;gap:.2rem}
+.links a,.links button{padding:.55rem .9rem;border-radius:30px;text-decoration:none;color:var(--forest);font-weight:600;font-size:.95rem;background:none;border:0;cursor:pointer;font-family:inherit}
+.links a:hover{background:var(--cream)}.links a.on{background:var(--gold2)}
+.links .cta{background:var(--green);color:#fff}
+.burger{display:none;width:46px;height:46px;border:0;background:none;border-radius:12px;cursor:pointer;color:var(--forest)}
+.burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2.5px;background:currentColor;border-radius:3px;position:relative;margin:auto;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.burger.open span{background:transparent}.burger.open span::before{top:0;transform:rotate(45deg)}.burger.open span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:820px){
+ .burger{display:block}
+ .links{position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;background:#fff;padding:.6rem 1.1rem 1rem;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);display:none}
+ .links.show{display:flex}
+ .links a,.links button{padding:.9rem 1rem;font-size:1.02rem;text-align:left}
 }
-.logo-wrapper{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 1rem;flex-wrap:wrap}
-.logo-wrapper img{
-  width:88px;height:88px;object-fit:contain;
-  background:#fff;border-radius:50%;padding:7px;
-  border:3px solid var(--gold);
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
-}
-.divider-line{width:1px;height:50px;background-color:rgba(255,255,255,.45)}
-.times-icon{font-size:1.2rem;font-weight:600;color:var(--gold2)}
-h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.2;margin:.8rem 0;text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.season{display:inline-block;background:var(--gold);color:var(--forest);font-weight:800;padding:.4rem 1.4rem;border-radius:99px;margin:.6rem 0;font-size:1.1rem}
-.tag{opacity:.95;font-size:1.05rem;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 
-/* === NAVIGATION === */
-nav{background:#fff;position:sticky;top:0;z-index:100;border-radius:50px;max-width:900px;margin:-1.6rem auto 2rem;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-.nav-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem 1rem}
-.nav-menu a{padding:.6rem 1.1rem;border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .25s ease}
-.nav-menu a.btn-register{background:var(--gold);color:var(--forest);font-weight:700}
-.nav-menu a.btn-register:hover{background:var(--gold2)}
-.nav-menu a.link-nav{color:var(--forest)}
-.nav-menu a.link-nav:hover{background:var(--cream)}
-.nav-menu button.contact-btn{padding:.6rem 1.1rem;border-radius:30px;background:#3AB568;color:#fff;border:none;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .25s ease}
-.nav-menu button.contact-btn:hover{background:#2E8B57}
-@media(max-width:580px){.nav-menu a{padding:.5rem .85rem;font-size:.9rem}}
+/* HERO */
+.hero{padding:2.4rem 0 3rem;background:linear-gradient(180deg,#fff,var(--cream))}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}
+.logos{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.logos img{width:56px;height:56px;border-radius:50%;object-fit:contain;background:#fff;border:2.5px solid var(--gold);padding:3px}
+.logos span{color:var(--gold);font-weight:700}
+h1{font-family:var(--serif);color:var(--forest);font-size:clamp(1.9rem,6.2vw,3rem);line-height:1.12;margin-bottom:.8rem}
+h1 em{color:var(--gold);font-style:normal}
+.hero p.d{color:var(--mut);font-size:1.05rem;margin-bottom:1.4rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:99px;padding:.9rem 1.6rem;min-height:48px}
+.b1{background:var(--gold);color:var(--forest)}.b1:hover{background:var(--gold2)}
+.b2{background:#fff;color:var(--forest);border:2px solid var(--forest)}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(11,61,46,.25);border:4px solid #fff;position:relative}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot b{position:absolute;left:12px;bottom:12px;background:var(--gold);color:var(--forest);border-radius:99px;padding:.3rem .9rem;font-size:.85rem}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.btns .btn{flex:1 1 100%}}
 
-/* === MARQUEE GALLERY === */
-.marquee-section{overflow:hidden;background:linear-gradient(to bottom,#E8F5E9,#FFFBEB);padding:1.5rem 0;border-radius:20px;margin-bottom:2rem}
-.marquee-title{text-align:center;color:var(--forest);font-size:1.2rem;font-weight:700;margin-bottom:1rem}
-.marquee-container{overflow:hidden;width:100%}
-.marquee-track{display:flex;gap:1.5rem;animation:scroll 30s linear infinite;width:fit-content}
-.marquee-track:hover{animation-play-state:paused}
-.marquee-img{width:280px;height:180px;object-fit:cover;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.15);flex-shrink:0}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* FACTS */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.fact{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:0 6px 18px rgba(11,61,46,.06)}
+.fact i{font-style:normal;font-size:1.7rem}.fact h3{font-family:var(--serif);color:var(--forest);margin:.4rem 0 .2rem}.fact p{color:var(--mut);font-size:.95rem}
+.fact.gold{background:linear-gradient(135deg,var(--forest),var(--green));border:0}.fact.gold h3{color:var(--gold2)}.fact.gold p{color:#dbeae1}
 
-main{margin-top:0}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.6rem;box-shadow:0 6px 20px rgba(11,61,46,.08);margin-bottom:1.5rem}
-.top{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem}
-@media(max-width:760px){.top{grid-template-columns:1fr}}
-.fee{background:linear-gradient(135deg,var(--forest),var(--green));color:#fff;border-radius:12px;padding:1.5rem;text-align:center}
-.fee small{color:var(--gold2);letter-spacing:.12em;font-weight:700}
-.fee .p{font-size:2.8rem;font-weight:800;color:var(--gold2);line-height:1.1}
-.hint{font-size:.85rem;color:var(--mut);margin-top:.5rem}
+/* GALLERY */
+.gal{background:var(--forest);color:#fff;padding:2.2rem 0;overflow:hidden}
+.gal h2{color:#fff;text-align:center;font-size:clamp(1.2rem,4vw,1.6rem);padding:0 1rem;margin-bottom:1rem}
+.track{display:flex;gap:1rem;width:fit-content;animation:sc 32s linear infinite}
+.track:hover{animation-play-state:paused}
+.track img{width:min(260px,70vw);height:170px;object-fit:cover;border-radius:16px;flex:none}
+@keyframes sc{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;overflow-x:auto}}
 
-/* === CHAMPION HIGHLIGHT === */
-.champion-highlight{background:linear-gradient(135deg,#FFF9C4,#FFEC8B);border:2px solid var(--gold);border-radius:12px;padding:1.2rem;text-align:center;margin:1rem 0;box-shadow:0 4px 12px rgba(212,160,23,.25)}
-.champion-highlight h3{color:#8B6900;font-size:1.15rem;margin-bottom:.4rem}
-.champion-highlight h4{color:#8B6900;font-size:1rem;margin-bottom:.4rem}
-.champion-highlight p{color:#5C4A00;font-weight:600}
-
-/* === CONTACT POPUP === */
-.popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;visibility:hidden;transition:all .3s ease}
-.popup-overlay.show{opacity:1;visibility:visible}
-.popup-box{background:#fff;border-radius:20px;padding:2rem;max-width:420px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,.2);transform:scale(.9);transition:transform .3s ease;text-align:center}
-.popup-overlay.show .popup-box{transform:scale(1)}
-.popup-box h3{color:#0F4A33;font-size:1.4rem;margin-bottom:1.2rem}
-.popup-box .contact-item{padding:1rem;background:#FFFBEB;border-radius:12px;margin-bottom:.8rem;text-align:left}
-.popup-box .contact-item strong{color:#0F4A33;display:block;font-size:1rem;margin-bottom:.3rem}
-.popup-box .contact-item span{color:#2E8B57;font-size:1.05rem;font-weight:600}
-.popup-close{margin-top:1rem;padding:.7rem 2rem;background:#F2B807;color:#0F4A33;border:none;border-radius:30px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s}
-.popup-close:hover{background:#FFD700}
-
-h2{color:var(--forest);font-size:1.5rem;margin-bottom:1rem}
-h2::after{content:"";display:block;width:50px;height:3px;background:var(--gold);margin-top:.3rem}
-.tabs{display:flex;gap:.4rem;margin-bottom:1rem}
-.tabs button{flex:1;padding:.6rem;border:2px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--mut);cursor:pointer;transition:all .2s}
+/* REGISTER */
+.reg{display:grid;grid-template-columns:.9fr 1.2fr;gap:1.4rem;align-items:start}
+@media(max-width:820px){.reg{grid-template-columns:1fr}}
+.fee{background:linear-gradient(135deg,var(--forest),var(--green));color:#fff;border-radius:20px;padding:1.6rem;text-align:center}
+.fee small{color:var(--gold2);letter-spacing:.14em;font-weight:700}
+.fee .p{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--gold2);line-height:1.1}
+.hl{background:linear-gradient(135deg,#FFF9C4,#FFEC8B);border:2px solid var(--gold);color:#5C4A00;border-radius:14px;padding:1rem;margin-top:1rem}
+.hl h3{color:#8B6900;font-size:1.05rem}.hl p,.hl h4{font-size:.92rem;font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 6px 18px rgba(11,61,46,.06)}
+.tabs{display:flex;gap:.4rem;margin:.8rem 0}
+.tabs button{flex:1;min-height:48px;border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:700;color:var(--mut);cursor:pointer;font-size:1rem}
 .tabs button.on{border-color:var(--green);background:#EAF6EF;color:var(--forest)}
-label{display:block;font-size:.85rem;font-weight:600;margin:.7rem 0 .2rem;color:var(--forest)}
-input,select{width:100%;padding:.65rem .75rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;transition:border .2s}
-input:focus,select:focus{outline:none;border-color:var(--leaf);background:#FAFAFA}
+label{display:block;font-size:.88rem;font-weight:600;margin:.8rem 0 .25rem;color:var(--forest)}
+input,select{width:100%;min-height:48px;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--leaf);border-color:var(--leaf)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
-.btn{margin-top:1.1rem;width:100%;padding:.9rem;border:0;border-radius:10px;background:var(--gold);color:var(--forest);font-weight:800;font-size:1.05rem;cursor:pointer;transition:background .2s}
-.btn:hover{background:var(--gold2)}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:0}}
+.hint{font-size:.85rem;color:var(--mut);margin-top:.6rem}
+.ok{background:#EAF6EF;border:1px solid var(--leaf);border-radius:14px;padding:1.1rem;margin-top:1rem}
+.code{font-size:1.5rem;font-weight:800;color:var(--green);letter-spacing:.06em;word-break:break-all}
+.ok button{margin-top:.6rem;background:none;border:1.5px solid var(--green);color:var(--green);border-radius:10px;padding:.6rem 1rem;font-weight:700;cursor:pointer;min-height:44px}
 .hide{display:none}
-.ok{background:#EAF6EF;border:1px solid var(--leaf);border-radius:12px;padding:1.2rem;margin-top:1rem}
-.code{font-size:1.6rem;font-weight:800;color:var(--green);letter-spacing:.08em}
-.ok button{margin-top:.6rem;background:none;border:1.5px solid var(--green);color:var(--green);border-radius:8px;padding:.4rem .8rem;font-weight:700;cursor:pointer;transition:all .2s}
-.ok button:hover{background:var(--leaf);color:#fff}
-footer{background:var(--forest);color:#cfe3d8;text-align:center;padding:1.5rem 1rem;font-size:.88rem;margin-top:2rem;border-top-left-radius:40px;border-top-right-radius:40px}
+
+/* STICKY MOBILE CTA */
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--line);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));display:none}
+.stick .btn{width:100%}
+@media(max-width:820px){.stick{display:block}body{padding-bottom:78px}}
+
+footer{background:var(--forest);color:#cfe3d8;text-align:center;padding:2rem 1rem;font-size:.9rem;border-top:3px solid var(--gold)}
+footer a{color:var(--gold2)}
+
+/* POPUP */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;visibility:hidden;transition:.3s;padding:1rem}
+.ov.show{opacity:1;visibility:visible}
+.pb{background:#fff;border-radius:20px;padding:1.6rem;max-width:420px;width:100%;text-align:center}
+.pb h3{color:var(--forest);margin-bottom:1rem}.ci{padding:1rem;background:#FFFBEB;border-radius:12px;margin-bottom:.7rem;text-align:left}
+.ci strong{display:block;color:var(--forest)}.ci a{color:var(--green);font-weight:700;font-size:1.05rem;text-decoration:none}
 </style>
 </head>
 <body>
-<!-- === ANIMATED SPLASH SCREEN === -->
-<div id="splashScreen">
-  <div class="splash-content">
-    <h1 class="splash-title">ROAD TO DA NANG</h1>
-    <h2 class="splash-subtitle">VIETNAM</h2>
-    
-    <div class="route-container">
-      <div class="location ph">
-        <span class="flag">🇵🇭</span>
-        <span class="loc-name">Philippines</span>
-      </div>
-      
-      <div class="road-line"></div>
-      <div class="airplane">✈️</div>
-      
-      <div class="location vn">
-        <span class="flag">🇻🇳</span>
-        <span class="loc-name">Vietnam</span>
-      </div>
-    </div>
-    
-    <p class="splash-dest">🏖️ Mikey Beach Pickle Ball Court, Da Nang</p>
-    <p class="splash-date">May 1, 2027</p>
-    
-    <div class="loading-bar">
-      <div class="loading-progress"></div>
-    </div>
-    <p class="enter-text">Entering tournament site...</p>
-  </div>
+
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="paagrico.jpg" alt="PAAGRICO"><span>PAAGRICO</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+<nav class="links" id="links">
+<a href="index.html" class="on">Register</a><a href="prizes.html">Prizes &amp; Awards</a><a href="participants.html">Participants</a><a href="sponsor.html">Become a Sponsor</a>
+<button id="contactBtn" class="cta">Contact Us</button>
+</nav></div></header>
+
+<div id="contactPopup" class="ov"><div class="pb"><h3>Contact Persons</h3>
+<div class="ci"><strong>Ms. Almira</strong><a href="tel:+639774673966">0977-467-3966</a></div>
+<div class="ci"><strong>Ms. Honey</strong><a href="#">09XX-XXX-XXXX</a></div>
+<button class="btn b1" id="closePopup">Close</button></div></div>
+
+<section class="hero"><div class="wrap">
+<div>
+<div class="logos"><img src="paagrico.jpg" alt="PAAGRICO"><span>×</span><img src="asean.jpg" alt="ASEAN Sports and Events Inc."><span>×</span><img src="singphil.jpg" alt="Singapore Philippines"></div>
+<div class="eyebrow">Season 1 · Road to Da Nang, Vietnam</div>
+<h1>ASEAN Sports <em>Pickle Ball</em> Tournament</h1>
+<p class="d">Uniting ASEAN through pickleball — a PAAGRICO partnership. 64 teams. One champion. A trip to Da Nang, Vietnam.</p>
+<div class="btns"><a href="#register" class="btn b1">Register your team</a><a href="prizes.html" class="btn b2">See the prizes</a></div>
 </div>
+<div class="shot"><img src="poster.jpg" alt="Da Nang sunset"><b>May 1, 2027 · Da Nang</b></div>
+</div></section>
 
-<style>
-/* === SPLASH SCREEN STYLES === */
-#splashScreen {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: linear-gradient(135deg, #0F4A33 0%, #2E8B57 50%, #3AB568 100%);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  transition: opacity 1s ease, visibility 1s ease;
-}
+<section style="padding-top:0"><div class="wrap">
+<div class="eyebrow">At a glance</div><h2>Everything you need to know</h2>
+<p class="lead">Register once, play, and if you lose, come back through the Wild Card.</p>
+<div class="facts">
+<div class="fact gold"><i>🏆</i><h3>Champion’s trip</h3><p>Free round-trip airfare, accommodation, trophy and certificate to Da Nang, Vietnam.</p></div>
+<div class="fact"><i>📅</i><h3>Elimination rounds</h3><p>January to April 2027, then the final on May 1, 2027 at Mikey Beach Pickle Ball Court, Danang.</p></div>
+<div class="fact"><i>🔁</i><h3>Wild Card</h3><p>Lost a match? Register again with your Team Code and fight your way back.</p></div>
+<div class="fact"><i>👥</i><h3>64 teams</h3><p>Teams of two. Registration is limited to 64 teams at ₱3,500 per team.</p></div>
+</div></div></section>
 
-#splashScreen.fade-out {
-  opacity: 0;
-  visibility: hidden;
-}
+<div class="gal"><h2>🌏 Discover Da Nang — your championship destination</h2>
+<div style="overflow:hidden"><div class="track">
+<img src="danang-1.jpg" alt="Golden Bridge" loading="lazy"><img src="danang-2.jpg" alt="Da Nang coastline" loading="lazy"><img src="danang-3.jpg" alt="Marble Mountains" loading="lazy"><img src="danang-4.jpg" alt="My Khe Beach" loading="lazy"><img src="danang-5.jpg" alt="Dragon Bridge" loading="lazy"><img src="danang-6.jpg" alt="Ba Na Hills" loading="lazy">
+<img src="danang-1.jpg" alt="" loading="lazy"><img src="danang-2.jpg" alt="" loading="lazy"><img src="danang-3.jpg" alt="" loading="lazy"><img src="danang-4.jpg" alt="" loading="lazy"><img src="danang-5.jpg" alt="" loading="lazy"><img src="danang-6.jpg" alt="" loading="lazy">
+</div></div></div>
 
-.splash-content {
-  text-align: center;
-  color: white;
-  padding: 2rem;
-  max-width: 700px;
-}
+<section id="register"><div class="wrap">
+<div class="eyebrow">Registration</div><h2>Register your team</h2>
+<p class="lead">Fill in the details below. You’ll get a Team Code and payment instructions right after.</p>
+<div class="reg">
+<div class="fee"><small>REGISTRATION FEE</small><div class="p">₱3,500</div><div>per team · limited to 64 teams</div>
+<div class="hl"><h3>🏆 Champion — Trip to Da Nang, Vietnam</h3><h4>May 1, 2027 @ Mikey Beach Pickle Ball Court, Danang</h4><p>Free round-trip airfare + accommodation + trophy + certificate</p></div>
+<div class="hl"><h3>Elimination starts</h3><p>January to April 2027</p></div>
+<p style="font-size:.9rem;opacity:.9;margin-top:1rem">After you register, your team appears on the Participants page.</p></div>
+<div class="card">
+<div class="tabs"><button id="tMain" class="on" type="button">Main Draw</button><button id="tWild" type="button">Wild Card</button></div>
+<div id="wcRow" class="hide"><label for="oldCode">Your original Team Code</label><input id="oldCode" placeholder="e.g. PAG-S1-12345" autocapitalize="characters"></div>
+<label for="team">Team name</label><input id="team" placeholder="Enter your team name" autocomplete="off">
+<div class="row"><div><label for="p1">Player 1</label><input id="p1" placeholder="Full name" autocomplete="name"></div><div><label for="p2">Player 2</label><input id="p2" placeholder="Full name"></div></div>
+<div class="row"><div><label for="country">Country</label><select id="country"></select></div><div><label for="phone">Mobile / WhatsApp</label><input id="phone" type="tel" inputmode="tel" placeholder="+63 XXX XXX XXXX" autocomplete="tel"></div></div>
+<label for="email">Email</label><input id="email" type="email" inputmode="email" placeholder="your@email.com" autocomplete="email">
+<button class="btn b1" id="go" type="button" style="width:100%;margin-top:1.2rem">Register — ₱3,500</button>
+<p class="hint" id="msg">Payment instructions are shown after you register.</p>
+<div id="ok" class="ok hide"></div>
+</div></div></div></section>
 
-.splash-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 800;
-  color: #F2B807;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  margin-bottom: 0.5rem;
-  animation: fadeInUp 1s ease forwards;
-  opacity: 0;
-}
+<footer><p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p>
+<p>© 2026 Philippine Agarwood and AgriSkills Agriculture Cooperative (PAAGRICO). All rights reserved.</p></footer>
 
-.splash-subtitle {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 600;
-  color: #FFFBEB;
-  margin-bottom: 3rem;
-  animation: fadeInUp 1s ease 0.3s forwards;
-  opacity: 0;
-}
-
-.route-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 2rem 0 3rem;
-  padding: 0 2rem;
-  animation: fadeInUp 1s ease 0.6s forwards;
-  opacity: 0;
-}
-
-.location {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.flag {
-  font-size: 3rem;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-}
-
-.loc-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #FFFBEB;
-}
-
-.road-line {
-  flex: 1;
-  height: 3px;
-  background: linear-gradient(90deg, #F2B807, #FFD700, #F2B807);
-  position: relative;
-  border-radius: 3px;
-}
-
-.airplane {
-  position: absolute;
-  font-size: 2rem;
-  top: -15px;
-  left: 10%;
-  transform: rotate(15deg);
-  animation: flyAcross 10s ease-in-out forwards;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
-}
-
-.splash-dest {
-  font-size: 1.2rem;
-  color: #FFFBEB;
-  margin-bottom: 0.5rem;
-  animation: fadeInUp 1s ease 1s forwards;
-  opacity: 0;
-}
-
-.splash-date {
-  font-size: 1.1rem;
-  color: #F2B807;
-  font-weight: 600;
-  margin-bottom: 3rem;
-  animation: fadeInUp 1s ease 1.2s forwards;
-  opacity: 0;
-}
-
-.loading-bar {
-  width: 250px;
-  height: 8px;
-  background: rgba(255,255,255,0.2);
-  border-radius: 4px;
-  margin: 0 auto 1rem;
-  overflow: hidden;
-  animation: fadeInUp 1s ease 1.5s forwards;
-  opacity: 0;
-}
-
-.loading-progress {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #F2B807, #FFD700);
-  border-radius: 4px;
-  animation: loadBar 14s ease-in-out forwards;
-}
-
-.enter-text {
-  font-size: 0.95rem;
-  color: #cfe3d8;
-  animation: pulse 2s ease-in-out infinite, fadeInUp 1s ease 1.8s forwards;
-  opacity: 0;
-}
-
-/* === ANIMATIONS === */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes flyAcross {
-  0% { left: 10%; transform: rotate(15deg) scale(1); }
-  50% { transform: rotate(10deg) scale(1.1); }
-  100% { left: 85%; transform: rotate(15deg) scale(1); }
-}
-
-@keyframes loadBar {
-  0% { width: 0%; }
-  100% { width: 100%; }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
-/* Make sure your main content is hidden initially */
-body {
-  margin: 0;
-}
-</style>
+<div class="stick"><a href="#register" class="btn b1">Register — ₱3,500</a></div>
 
 <script>
-// Auto-hide splash screen after 15 seconds
-window.addEventListener('load', function() {
-  const splash = document.getElementById('splashScreen');
-  
-  // Auto close after 15 seconds
-  setTimeout(function() {
-    splash.classList.add('fade-out');
-  }, 15000); // 15,000ms = 15 seconds
-  
-  // Optional: Click to skip
-  splash.addEventListener('click', function() {
-    splash.classList.add('fade-out');
-  });
-});
-</script>
-
-<!-- === YOUR EXISTING WEBSITE CONTENT STARTS HERE === -->
-<!-- Put all your existing HTML (header, nav, main, footer) right below this line -->
-
-<header>
-  <div class="wrap">
-    <div class="logo-wrapper">
-      <img src="paagrico.jpg" alt="PAAGRICO">
-      <span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
-      <img src="asean.jpg" alt="ASEAN Sports and Events Inc.">
-      <span class="divider-line"></span><span class="times-icon">×</span><span class="divider-line"></span>
-      <img src="singphil.jpg" alt="Singapore Philippines">
-    </div>
-    <h1>ASEAN Sports Pickle Ball Tournament</h1>
-    <p class="tag">Vietnam, Malaysia, Singapore, Cambodia, Hong Kong, Thailand, Indonesia</p>
-    <div class="season">SEASON 1 — Road to Da Nang, Vietnam</div>
-    <p class="tag">Uniting ASEAN Through Pickleball — A PAAGRICO Partnership</p>
-  </div>
-</header>
-
-<nav>
-  <div class="nav-menu">
-    <a href="index.html" class="btn-register">🟢 REGISTER NOW</a>
-    <a href="sponsor.html" class="link-nav">🤝 Become a Sponsor</a>
-    <a href="prizes.html" class="link-nav">🏅 Prizes &amp; Awards</a>
-    <a href="participants.html" class="link-nav">👥 Participants</a>
-    <button class="contact-btn" id="contactBtn">📞 Contact Us</button>
-  </div>
-</nav>
-
-<!-- === CONTACT POPUP === -->
-<div id="contactPopup" class="popup-overlay">
-  <div class="popup-box">
-    <h3>📞 Contact Persons</h3>
-    <div class="contact-item"><strong>Ms. Almira</strong><span>📱 0977-467-3966</span></div>
-    <div class="contact-item"><strong>Ms. Honey</strong><span>📱 09XX-XXX-XXXX</span></div>
-    <button class="popup-close" id="closePopup">Close</button>
-  </div>
-</div>
-
-<!-- === DA NANG PHOTO GALLERY === -->
-<section class="wrap">
-  <div class="marquee-section">
-    <h3 class="marquee-title">🌏 Discover Da Nang, Vietnam — Your Championship Destination!</h3>
-    <div class="marquee-container">
-      <div class="marquee-track">
-        <img src="danang-1.jpg" alt="Golden Bridge, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-2.jpg" alt="Da Nang Coastline" class="marquee-img" loading="lazy">
-        <img src="danang-3.jpg" alt="Marble Mountains, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-4.jpg" alt="My Khe Beach, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-5.jpg" alt="Dragon Bridge, Da Nang at Night" class="marquee-img" loading="lazy">
-        <img src="danang-6.jpg" alt="Ba Na Hills, Da Nang" class="marquee-img" loading="lazy">
-        <!-- Duplicate set for seamless loop -->
-        <img src="danang-1.jpg" alt="Golden Bridge, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-2.jpg" alt="Da Nang Coastline" class="marquee-img" loading="lazy">
-        <img src="danang-3.jpg" alt="Marble Mountains, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-4.jpg" alt="My Khe Beach, Da Nang" class="marquee-img" loading="lazy">
-        <img src="danang-5.jpg" alt="Dragon Bridge, Da Nang at Night" class="marquee-img" loading="lazy">
-        <img src="danang-6.jpg" alt="Ba Na Hills, Da Nang" class="marquee-img" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<main class="wrap">
-  <section class="card top">
-    <div class="fee">
-      <small>REGISTRATION FEE</small>
-      <div class="p">₱3,500</div>
-      <div>per team · limited to 64 teams</div>
-
-      <div class="champion-highlight">
-        <h3>🏆 CHAMPION — Trip to Da Nang, Vietnam!</h3>
-        <h4>May 1, 2027 @ Mikey Beach Pickle Ball Court, Danang, Vietnam</h4>
-        <p>Free round-trip airfare + accommodation + trophy + certificate</p>
-      </div>
-      <div class="champion-highlight">
-        <h3>Elimination will start on:</h3>
-        <p>January to April 2027</p>
-      </div>
-
-      <p style="font-size:.9rem;opacity:.9;margin-top:1rem">After you register, your team appears on the Participants page!</p>
-    </div>
-
-    <div>
-      <h2>Register Your Team</h2>
-      <div class="tabs">
-        <button id="tMain" class="on" type="button">Main Draw</button>
-        <button id="tWild" type="button">Wild Card</button>
-      </div>
-      <div id="wcRow" class="hide">
-        <label>Your original Team Code</label>
-        <input id="oldCode" placeholder="e.g. PAG-S1-0123">
-      </div>
-      <label>Team name</label>
-      <input id="team" required placeholder="Enter your team name">
-      <div class="row">
-        <div><label>Player 1</label><input id="p1" placeholder="Full name"></div>
-        <div><label>Player 2</label><input id="p2" placeholder="Full name"></div>
-      </div>
-      <div class="row">
-        <div>
-          <label>Country</label>
-          <select id="country"></select>
-        </div>
-        <div>
-          <label>Mobile / WhatsApp</label>
-          <input id="phone" placeholder="+63 XXX XXX XXXX">
-        </div>
-      </div>
-      <label>Email</label>
-      <input id="email" type="email" placeholder="your@email.com">
-      <button class="btn" id="go" type="button">Register — ₱3,500</button>
-      <p class="hint" id="msg">Payment instructions shown after submission.</p>
-      <div id="ok" class="ok hide"></div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p>
-  <p>© 2026 Philippine Agarwood and AgriSkills Agriculture Cooperative (PAAGRICO). All rights reserved.</p>
-</footer>
-
-<script>
-const countries = [
-  "Afghanistan AF","Albania AL","Algeria DZ","Andorra AD","Angola AO","Argentina AR","Armenia AM","Australia AU","Austria AT","Azerbaijan AZ",
-  "Bahrain BH","Bangladesh BD","Belarus BY","Belgium BE","Bhutan BT","Bolivia BO","Bosnia and Herzegovina BA","Brazil BR","Brunei BN",
-  "Bulgaria BG","Cambodia KH","Cameroon CM","Canada CA","Chile CL","China CN","Colombia CO","Congo CG","Costa Rica CR","Croatia HR",
-  "Cuba CU","Cyprus CY","Czech Republic CZ","Denmark DK","Ecuador EC","Egypt EG","El Salvador SV","Estonia EE","Ethiopia ET","Finland FI",
-  "France FR","Georgia GE","Germany DE","Ghana GH","Greece GR","Guatemala GT","Honduras HN","Hungary HU","Iceland IS","India IN",
-  "Indonesia ID","Iran IR","Iraq IQ","Ireland IE","Israel IL","Italy IT","Jamaica JM","Japan JP","Jordan JO","Kazakhstan KZ",
-  "Kenya KE","Kuwait KW","Kyrgyzstan KG","Laos LA","Latvia LV","Lebanon LB","Libya LY","Lithuania LT","Luxembourg LU","Malaysia MY",
-  "Maldives MV","Mali ML","Malta MT","Mexico MX","Mongolia MN","Montenegro ME","Morocco MA","Mozambique MZ","Myanmar MM","Namibia NA",
-  "Nepal NP","Netherlands NL","New Zealand NZ","Nicaragua NI","Nigeria NG","Norway NO","Oman OM","Pakistan PK","Panama PA","Paraguay PY",
-  "Peru PE","Philippines PH","Poland PL","Portugal PT","Qatar QA","Romania RO","Russia RU","Saudi Arabia SA","Serbia RS","Singapore SG",
-  "Slovakia SK","Slovenia SI","South Africa ZA","South Korea KR","Spain ES","Sri Lanka LK","Sudan SD","Sweden SE","Switzerland CH",
-  "Syria SY","Taiwan TW","Tajikistan TJ","Thailand TH","Timor-Leste TL","Tunisia TN","Turkey TR","Turkmenistan TM","Uganda UG","Ukraine UA",
-  "United Arab Emirates AE","United Kingdom GB","United States US","Uruguay UY","Uzbekistan UZ","Venezuela VE","Vietnam VN","Yemen YE",
-  "Zambia ZM","Zimbabwe ZW"
-];
-const select = document.getElementById('country');
-countries.forEach(c => {
-  const opt = document.createElement('option');
-  opt.value = c.split(' ').pop();
-  opt.textContent = c;
-  if (c === "Philippines PH") opt.selected = true;
-  select.appendChild(opt);
-});
-
-// === CONTACT POPUP ===
-const contactBtn = document.getElementById('contactBtn');
-const contactPopup = document.getElementById('contactPopup');
-const closePopup = document.getElementById('closePopup');
-contactBtn.addEventListener('click', () => contactPopup.classList.add('show'));
-closePopup.addEventListener('click', () => contactPopup.classList.remove('show'));
-contactPopup.addEventListener('click', e => { if (e.target === contactPopup) contactPopup.classList.remove('show'); });
-
-// === REGISTRATION FORM ===
-const FEE = 3500, WILDCARD_FEE = 3500;
-const PAYMENT_INFO = "Send ₱{fee} via GCash / bank transfer, then send the receipt with your Team Code to: info@paagrico-aseanpickleball.org";
-const STORAGE_KEY = 'paag_teams';
-const $ = id => document.getElementById(id);
-
-function getAllTeams() {
-  try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : []; }
-  catch(e) { return []; }
-}
-function addTeam(team) {
-  const teams = getAllTeams();
-  team.id = Date.now();
-  team.no = teams.length + 1;
-  teams.push(team);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(teams));
-}
-
-let wild = false;
-function mode(w) {
-  wild = w;
-  $('tWild').classList.toggle('on', w);
-  $('tMain').classList.toggle('on', !w);
-  $('wcRow').classList.toggle('hide', !w);
-  $('go').textContent = 'Register — ₱' + (wild ? WILDCARD_FEE : FEE).toLocaleString();
-}
-$('tMain').onclick = () => mode(false);
-$('tWild').onclick = () => mode(true);
-
-$('go').onclick = () => {
-  const v = k => $(k).value.trim();
-  if (!v('team') || !v('p1') || !v('p2') || !v('phone') || !/\S+@\S+/.test(v('email'))) {
-    $('msg').textContent = '⚠️ Please complete all fields with a valid email.';
-    $('msg').style.color = '#B3261E';
-    return;
-  }
-  if (wild && !v('oldCode')) {
-    $('msg').textContent = '⚠️ Enter your original Team Code for Wild Card.';
-    $('msg').style.color = '#B3261E';
-    return;
-  }
-  if (getAllTeams().length >= 64) {
-    $('msg').textContent = '⚠️ Registration is full — all 64 team spots are taken!';
-    $('msg').style.color = '#B3261E';
-    return;
-  }
-  const r = {
-    team: v('team'), p1: v('p1'), p2: v('p2'), country: v('country'),
-    phone: v('phone'), email: v('email'), wild, oldCode: v('oldCode'),
-    code: 'PAG-S1-' + String(Date.now()).slice(-5) + (wild ? '-WC' : ''),
-    fee: wild ? WILDCARD_FEE : FEE
-  };
-  addTeam(r);
-  $('ok').classList.remove('hide');
-  $('ok').innerHTML = `✅ <strong>${r.team}</strong> registered successfully!<br>
-  Team Code: <span class="code">${r.code}</span><br>
-  <span class="hint">${PAYMENT_INFO.replace('{fee}', r.fee.toLocaleString())}</span>
-  <br><button onclick="clearForm()">Register Another Team</button>`;
-  $('msg').textContent = '';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// menu + popup
+const bg=$('burger'),ln=$('links');
+bg.onclick=()=>{const o=ln.classList.toggle('show');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+const cp=$('contactPopup');
+$('contactBtn').onclick=()=>{cp.classList.add('show');ln.classList.remove('show');bg.classList.remove('open')};
+$('closePopup').onclick=()=>cp.classList.remove('show');cp.onclick=e=>{if(e.target===cp)cp.classList.remove('show')};
+// countries
+['Philippines','Vietnam','Thailand','Indonesia','Malaysia','Singapore','Brunei','Cambodia','Laos','Myanmar','Timor-Leste','Hong Kong','China','Taiwan','Japan','South Korea','India','Australia','United States','United Kingdom','United Arab Emirates','Other'].forEach(c=>{const o=document.createElement('option');o.textContent=o.value=c;$('country').appendChild(o)});
+// registration
+const FEE=3500,WILDCARD_FEE=3500,KEY='paag_teams';
+const PAYMENT_INFO="Send ₱{fee} via GCash / bank transfer, then send the receipt with your Team Code to: info@paagrico-aseanpickleball.org";
+const all=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+let wild=false;
+function mode(w){wild=w;$('tWild').classList.toggle('on',w);$('tMain').classList.toggle('on',!w);$('wcRow').classList.toggle('hide',!w);$('go').textContent='Register — ₱'+(w?WILDCARD_FEE:FEE).toLocaleString()+(w?' (Wild Card)':'')}
+$('tMain').onclick=()=>mode(false);$('tWild').onclick=()=>mode(true);
+const err=t=>{$('msg').textContent='⚠️ '+t;$('msg').style.color='#B3261E'};
+$('go').onclick=()=>{
+ const v=k=>$(k).value.trim();
+ if(!v('team')||!v('p1')||!v('p2')||!v('phone')||!/\S+@\S+/.test(v('email')))return err('Please complete all fields with a valid email.');
+ if(wild&&!v('oldCode'))return err('Enter your original Team Code for Wild Card.');
+ const teams=all();
+ if(!wild&&teams.filter(t=>!t.wild).length>=64)return err('Registration is full — all 64 team spots are taken.');
+ const r={team:v('team'),p1:v('p1'),p2:v('p2'),country:v('country'),phone:v('phone'),email:v('email'),wild,oldCode:v('oldCode'),
+  code:'PAG-S1-'+String(Date.now()).slice(-5)+(wild?'-WC':''),fee:wild?WILDCARD_FEE:FEE,id:Date.now(),no:teams.length+1};
+ teams.push(r);try{localStorage.setItem(KEY,JSON.stringify(teams))}catch(e){}
+ $('ok').classList.remove('hide');
+ $('ok').innerHTML=`✅ <strong>${esc(r.team)}</strong> registered successfully!<br>Team Code: <span class="code">${esc(r.code)}</span><br><span class="hint">${esc(PAYMENT_INFO).replace('{fee}',r.fee.toLocaleString())}</span><br><button type="button" onclick="clearForm()">Register another team</button>`;
+ $('msg').textContent='';$('ok').scrollIntoView({behavior:'smooth',block:'center'});
 };
-
-function clearForm() {
-  $('team').value=''; $('p1').value=''; $('p2').value=''; $('phone').value='';
-  $('email').value=''; $('oldCode').value=''; $('ok').classList.add('hide');
-  mode(false);
-}
+function clearForm(){['team','p1','p2','phone','email','oldCode'].forEach(k=>$(k).value='');$('ok').classList.add('hide');mode(false)}
 </script>
 </body>
 </html>
