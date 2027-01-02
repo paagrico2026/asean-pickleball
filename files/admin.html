@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — PAAGRICO × ASEAN Pickleball</title><meta name="robots" content="noindex">
+<style>
+:root{--forest:#0B3D2E;--green:#1B7F4B;--gold:#D4A017;--gold2:#F1C84B;--cream:#FAF6EA;--line:#E3DCC4;--mut:#5B6F64;--serif:Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--cream);color:#14261E;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 1rem}
+header{background:var(--forest);color:#fff;border-bottom:3px solid var(--gold);padding:1rem 0}
+header .wrap{display:flex;align-items:center;gap:.7rem}header img{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:contain}
+h1{font-family:var(--serif);font-size:1.2rem}header a{margin-left:auto;color:var(--gold2);font-size:.9rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;margin:1.4rem auto;max-width:380px;text-align:center}
+input{width:100%;min-height:48px;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:16px;margin:.8rem 0}
+.btn{min-height:46px;border:0;border-radius:99px;padding:.6rem 1.3rem;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.go{background:var(--gold);color:var(--forest)}.ok{background:var(--green);color:#fff}.no{background:#fff;color:#a33;border:1.5px solid #e2b4b4}.mv{background:#fff;color:var(--forest);border:1.5px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.2rem 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem;text-align:center}.stat b{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--green)}.stat span{font-size:.78rem;color:var(--mut)}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem;overflow-x:auto}.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.5rem 1.1rem;font-weight:600;cursor:pointer;color:var(--mut)}.tabs button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.8rem;box-shadow:0 4px 12px rgba(11,61,46,.05)}
+.card h3{font-family:var(--serif);color:var(--forest);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.tag{font-family:'Segoe UI';font-size:.68rem;font-weight:800;border-radius:6px;padding:.1rem .5rem;background:var(--gold2);color:var(--forest)}
+.meta{color:var(--mut);font-size:.9rem;margin:.3rem 0 .8rem}.meta a{color:var(--green);font-weight:600}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}.acts .btn{flex:1 1 140px}
+.empty{text-align:center;color:var(--mut);padding:2rem}.hide{display:none}
+</style></head><body>
+<header><div class="wrap"><img src="paagrico.jpg" alt=""><h1>Registration Admin</h1><a href="participants.html">View Participants →</a></div></header>
+<div class="wrap">
+<div class="box" id="login"><h2 style="font-family:Georgia,serif;color:#0B3D2E">Organizer login</h2><input id="pin" type="password" placeholder="Admin passcode" autocomplete="current-password"><button class="btn go" id="in" style="width:100%">Enter</button><p id="lm" style="color:#a33;font-size:.9rem;margin-top:.6rem"></p></div>
+<div id="app" class="hide">
+<div class="stats"><div class="stat"><b id="sA">0</b><span>Approved / 64</span></div><div class="stat"><b id="sP">0</b><span>Pending</span></div><div class="stat"><b id="sM">₱0</b><span>Confirmed fees</span></div></div>
+<div class="tabs" id="tabs"><button data-s="Pending" class="on">Pending</button><button data-s="Approved">Approved</button><button data-s="Rejected">Rejected</button><button id="rf">↻ Refresh</button></div>
+<div id="list"></div></div></div>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),API=window.API_URL||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pin=sessionStorage.getItem('paag_pin')||'',teams=[],tab='Pending';
+async function load(){
+ if(!API){$('lm').textContent='Not connected yet: paste your Web App URL in config.js.';return false}
+ try{const r=await fetch(API+'?action=admin&pin='+encodeURIComponent(pin)).then(x=>x.json());
+  if(r.error){$('lm').textContent='Wrong passcode';return false}
+  teams=r.teams;return true}catch(e){$('lm').textContent='Could not connect.';return false}}
+function draw(){
+ const ap=teams.filter(t=>t.status==='Approved');
+ $('sA').textContent=ap.filter(t=>!t.wild).length;$('sP').textContent=teams.filter(t=>t.status==='Pending').length;
+ $('sM').textContent='₱'+ap.reduce((a,t)=>a+(+t.fee||0),0).toLocaleString();
+ document.querySelectorAll('#tabs [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===tab));
+ const l=teams.filter(t=>t.status===tab).reverse();
+ $('list').innerHTML=l.length?l.map(t=>`<div class="card"><h3>${esc(t.team)} ${t.wild?'<span class="tag">WILD CARD</span>':''}${t.slot?'<span class="tag">SLOT #'+t.slot+'</span>':''}</h3>
+ <div class="meta">${esc(t.p1)} &amp; ${esc(t.p2)} · ${esc(t.country)}<br>Code <b>${esc(t.code)}</b>${t.wild?' (from '+esc(t.oldCode)+')':''} · ₱${(+t.fee).toLocaleString()}<br>📱 <a href="tel:${esc(t.phone)}">${esc(t.phone)}</a> · ✉️ <a href="mailto:${esc(t.email)}">${esc(t.email)}</a></div>
+ <div class="acts">${tab!=='Approved'?`<button class="btn ok" onclick="set('${t.id}','Approved',this)">✓ Payment received — Approve</button>`:`<button class="btn mv" onclick="set('${t.id}','Pending',this)">Move back to Pending</button>`}${tab!=='Rejected'?`<button class="btn no" onclick="set('${t.id}','Rejected',this)">Reject</button>`:''}</div></div>`).join(''):`<div class="empty">Nothing here yet.</div>`;
+}
+async function set(id,status,b){b.disabled=true;b.textContent='Saving…';
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'setStatus',pin,id,status})}).then(x=>x.json()).catch(()=>({error:'network'}));
+ if(r.error)alert('Not saved: '+r.error);await load();draw()}
+async function enter(){pin=$('pin').value||pin;if(await load()){sessionStorage.setItem('paag_pin',pin);$('login').classList.add('hide');$('app').classList.remove('hide');draw()}}
+$('in').onclick=enter;$('pin').onkeydown=e=>{if(e.key==='Enter')enter()};
+$('tabs').onclick=e=>{if(e.target.dataset.s){tab=e.target.dataset.s;draw()}};
+$('rf').onclick=async()=>{await load();draw()};
+if(pin)enter();
+</script></body></html>
