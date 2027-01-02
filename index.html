@@ -220,7 +220,7 @@ $('closePopup').onclick=()=>cp.classList.remove('show');cp.onclick=e=>{if(e.targ
 ['Philippines','Vietnam','Thailand','Indonesia','Malaysia','Singapore','Brunei','Cambodia','Laos','Myanmar','Timor-Leste','Hong Kong','China','Taiwan','Japan','South Korea','India','Australia','United States','United Kingdom','United Arab Emirates','Other'].forEach(c=>{const o=document.createElement('option');o.textContent=o.value=c;$('country').appendChild(o)});
 // registration
 const FEE=3500,WILDCARD_FEE=3500,KEY='paag_teams';
-const PAYMENT_INFO="Send ₱{fee} via GCash / bank transfer, then send the receipt with your Team Code to: info@paagrico-aseanpickleball.org";
+const PAYMENT_INFO="Send ₱{fee} via GCash / bank transfer, then send the receipt with your Team Code to: paagrico2026@gmail.com";
 const all=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 let wild=false;
 function mode(w){wild=w;$('tWild').classList.toggle('on',w);$('tMain').classList.toggle('on',!w);$('wcRow').classList.toggle('hide',!w);$('go').textContent='Register — ₱'+(w?WILDCARD_FEE:FEE).toLocaleString()+(w?' (Wild Card)':'')}
