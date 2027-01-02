@@ -170,6 +170,12 @@ body.lock{overflow:hidden}
 <div class="fact"><i>👥</i><h3>64 teams</h3><p>Teams of two. Registration is limited to 64 teams at ₱3,500 per team.</p></div>
 </div></div></section>
 
+<div class="gal"><h2>🌏 Discover Da Nang — your championship destination</h2>
+<div style="overflow:hidden"><div class="track">
+<img src="danang-1.jpg" alt="Golden Bridge" loading="lazy"><img src="danang-2.jpg" alt="Da Nang coastline" loading="lazy"><img src="danang-3.jpg" alt="Marble Mountains" loading="lazy"><img src="danang-4.jpg" alt="My Khe Beach" loading="lazy"><img src="danang-5.jpg" alt="Dragon Bridge" loading="lazy"><img src="danang-6.jpg" alt="Ba Na Hills" loading="lazy">
+<img src="danang-1.jpg" alt="" loading="lazy"><img src="danang-2.jpg" alt="" loading="lazy"><img src="danang-3.jpg" alt="" loading="lazy"><img src="danang-4.jpg" alt="" loading="lazy"><img src="danang-5.jpg" alt="" loading="lazy"><img src="danang-6.jpg" alt="" loading="lazy">
+</div></div></div>
+
 <section id="register"><div class="wrap">
 <div class="eyebrow">Registration</div><h2>Secure your team’s place</h2>
 <p class="lead">Only 64 teams will play. Register in a minute, get your Team Code, and you’re in.</p>
@@ -178,7 +184,7 @@ body.lock{overflow:hidden}
 <div class="hl"><h3>🏆 Champion — Trip to Da Nang, Vietnam</h3><h4>May 1, 2027 @ Mikey Beach Pickle Ball Court, Danang</h4><p>Free round-trip airfare + accommodation + trophy + certificate</p></div>
 <div class="hl"><h3>Elimination starts</h3><p>January to April 2027</p></div></div>
 <div class="card steps"><h3>How it works</h3>
-<ol><li><b>Register your team</b><span>Two players, one team name.</span></li><li><b>Get your Team Code</b><span>Pay the fee using the instructions shown.</span></li><li><b>See your team on the board</b><span>Check brackets on the Participants page.</span></li><li><b>Lost a match?</b><span>Re-register through the Wild Card with your code.</span></li></ol></div>
+<ol><li><b>Register your team</b><span>Two players, one team name.</span></li><li><b>Get your Team Code</b><span>Pay the fee using the instructions shown.</span></li><li><b>Get confirmed</b><span>Once we confirm your payment, your team joins the contenders.</span></li><li><b>Lost a match?</b><span>Re-register through the Wild Card with your code.</span></li></ol></div>
 </div></div></section>
 
 <div id="regModal" class="ov rm" role="dialog" aria-modal="true" aria-labelledby="rmT"><div class="sheet">
@@ -200,6 +206,7 @@ body.lock{overflow:hidden}
 <p>© 2026 Philippine Agarwood and AgriSkills Agriculture Cooperative (PAAGRICO). All rights reserved.</p></footer>
 
 
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -219,17 +226,27 @@ let wild=false;
 function mode(w){wild=w;$('tWild').classList.toggle('on',w);$('tMain').classList.toggle('on',!w);$('wcRow').classList.toggle('hide',!w);$('go').textContent='Register — ₱'+(w?WILDCARD_FEE:FEE).toLocaleString()+(w?' (Wild Card)':'')}
 $('tMain').onclick=()=>mode(false);$('tWild').onclick=()=>mode(true);
 const err=t=>{$('msg').textContent='⚠️ '+t;$('msg').style.color='#B3261E'};
-$('go').onclick=()=>{
+$('go').onclick=async()=>{
  const v=k=>$(k).value.trim();
  if(!v('team')||!v('p1')||!v('p2')||!v('phone')||!/\S+@\S+/.test(v('email')))return err('Please complete all fields with a valid email.');
  if(wild&&!v('oldCode'))return err('Enter your original Team Code for Wild Card.');
- const teams=all();
- if(!wild&&teams.filter(t=>!t.wild).length>=64)return err('Registration is full — all 64 team spots are taken.');
- const r={team:v('team'),p1:v('p1'),p2:v('p2'),country:v('country'),phone:v('phone'),email:v('email'),wild,oldCode:v('oldCode'),
-  code:'PAG-S1-'+String(Date.now()).slice(-5)+(wild?'-WC':''),fee:wild?WILDCARD_FEE:FEE,id:Date.now(),no:teams.length+1};
- teams.push(r);try{localStorage.setItem(KEY,JSON.stringify(teams))}catch(e){}
+ const API=window.API_URL||'';
+ const base={team:v('team'),p1:v('p1'),p2:v('p2'),country:v('country'),phone:v('phone'),email:v('email'),wild,oldCode:v('oldCode'),fee:wild?WILDCARD_FEE:FEE};
+ let code;
+ $('go').disabled=true;$('go').textContent='Sending…';
+ if(API){
+  try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'register',...base})}).then(r=>r.json());
+   if(res.error){$('go').disabled=false;mode(wild);return err(res.error==='full'?'Registration is full — all 64 team spots are taken.':res.error)}
+   code=res.code}catch(e){$('go').disabled=false;mode(wild);return err('Could not send. Please check your connection and try again.')}
+ }else{
+  const teams=all();
+  if(!wild&&teams.filter(t=>!t.wild).length>=64){$('go').disabled=false;mode(wild);return err('Registration is full — all 64 team spots are taken.')}
+  code='PAG-S1-'+String(Date.now()).slice(-5)+(wild?'-WC':'');
+  teams.push({...base,code,id:Date.now(),no:teams.length+1});try{localStorage.setItem(KEY,JSON.stringify(teams))}catch(e){}
+ }
+ $('go').disabled=false;mode(wild);
  $('ok').classList.remove('hide');
- $('ok').innerHTML=`✅ <strong>${esc(r.team)}</strong> registered successfully!<br>Team Code: <span class="code">${esc(r.code)}</span><br><span class="hint">${esc(PAYMENT_INFO).replace('{fee}',r.fee.toLocaleString())}</span><br><button type="button" onclick="clearForm()">Register another team</button>`;
+ $('ok').innerHTML=`✅ <strong>${esc(base.team)}</strong> — registration received!<br>Team Code: <span class="code">${esc(code)}</span><br><span class="hint">${esc(PAYMENT_INFO).replace('{fee}',base.fee.toLocaleString())}</span><br><span class="hint"><b>Your team joins the contenders once your payment is confirmed.</b></span><br><button type="button" onclick="clearForm()">Register another team</button>`;
  $('msg').textContent='';$('ok').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 function clearForm(){['team','p1','p2','phone','email','oldCode'].forEach(k=>$(k).value='');$('ok').classList.add('hide');mode(false)}
