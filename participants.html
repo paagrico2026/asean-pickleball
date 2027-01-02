@@ -118,13 +118,15 @@ footer button{background:none;border:0;color:#6f8f7e;cursor:pointer;font-size:.8
 <footer><p><strong>PAAGRICO × ASEAN International Pickleball — Season 1</strong></p><p>© 2026 PAAGRICO. All rights reserved.</p>
 <button id="orgBtn">Organizer</button></footer>
 
+<script src="config.js"></script>
 <script>
 const ADMIN_PIN='paagrico2027'; // change this
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let teams=load('paag_teams',[]),results=load('paag_results',{}),round=0;
-const main=teams.filter(t=>!t.wild);
+let teams=[],results={},main=[],round=0,orgPin='';
+const API=window.API_URL||'';
+function setData(t,r){teams=t;results=r;main=[];teams.filter(x=>!x.wild).forEach((x,i)=>{main[(x.slot||i+1)-1]=x})}
 const RN=['Round of 64','Round of 32','Round of 16','Quarterfinals','Semifinals','Final'],CN=[32,16,8,4,2,1];
 function slot(r,m,s){return r===0?(main[m*2+s]||null):winner(r-1,m*2+s)}
 function pair(r,m){return[slot(r,m,0),slot(r,m,1)]}
@@ -132,7 +134,7 @@ function winner(r,m){const x=results[r+'-'+m];if(!x)return null;const[a,b]=pair(
 const ini=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
 
 function drawTeams(){
- $('cnt').textContent=main.length;$('bar').style.width=Math.min(100,main.length/64*100)+'%';
+ const n=main.filter(Boolean).length;$('cnt').textContent=n;$('bar').style.width=Math.min(100,n/64*100)+'%';
  $('tl').innerHTML=teams.length?teams.map((t,i)=>`<div class="tc"><div class="av">${esc(ini(t.team))}</div><div><b>${t.wild?'':'#'+(main.indexOf(t)+1)+' — '}${esc(t.team)}</b>${t.wild?' <span class="tag2 tw">WILD CARD</span>':''}<small>${esc(t.country)} · ${esc(t.code)}</small></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">No teams yet. <a href="index.html">Be the first to register →</a></div>';
 }
 function row(t,x,side,w){
@@ -153,9 +155,13 @@ function drawBoards(){
  }
  $('mb').innerHTML=h;
 }
-function save(m){const a=+$('a'+m).value,b=+$('b'+m).value;if($('a'+m).value===''||$('b'+m).value===''||a===b){alert('Enter both scores (no ties).');return}
- results[round+'-'+m]={a,b};localStorage.setItem('paag_results',JSON.stringify(results));drawBoards();drawWild()}
-function clr(m){delete results[round+'-'+m];localStorage.setItem('paag_results',JSON.stringify(results));drawBoards();drawWild()}
+async function persist(key,a,b,clear){
+ if(API){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:clear?'clearResult':'saveResult',pin:orgPin,key,a,b})}).then(x=>x.json()).catch(()=>({error:'network'}));
+  if(r.error){alert('Not saved: '+r.error);return false}}
+ else localStorage.setItem('paag_results',JSON.stringify(results));return true}
+async function save(m){const a=+$('a'+m).value,b=+$('b'+m).value;if($('a'+m).value===''||$('b'+m).value===''||a===b){alert('Enter both scores (no ties).');return}
+ const k=round+'-'+m,old=results[k];results[k]={a,b};if(!await persist(k,a,b)){if(old)results[k]=old;else delete results[k]}drawBoards();drawWild()}
+async function clr(m){const k=round+'-'+m,old=results[k];delete results[k];if(!await persist(k,0,0,true))results[k]=old;drawBoards();drawWild()}
 function drawWild(){
  const out=[];
  CN.forEach((c,r)=>{for(let m=0;m<c;m++){const w=winner(r,m);if(!w)continue;const[a,b]=pair(r,m);out.push({t:w===a?b:a,r:RN[r]})}});
@@ -163,10 +169,17 @@ function drawWild(){
   return `<div class="wc ${re?'ok':''}"><div><b>${esc(o.t.team)}</b><small style="display:block;color:#d9c3c3">Eliminated in ${o.r} · Code ${esc(o.t.code)}</small></div>${re?'<span class="tag2 tw">RE-REGISTERED ✓</span>':'<a href="index.html">Register for Wild Card →</a>'}</div>`}).join(''):'<div class="empty">No eliminated teams yet. Teams that lose a match will appear here.</div>';
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.p).classList.add('on')});
-$('orgBtn').onclick=()=>{if(document.body.classList.contains('org')){document.body.classList.remove('org');return}
- if(prompt('Organizer passcode:')===ADMIN_PIN)document.body.classList.add('org')};
+$('orgBtn').onclick=async()=>{if(document.body.classList.contains('org')){document.body.classList.remove('org');return}
+ const pw=prompt('Organizer passcode:');if(!pw)return;
+ if(API){const r=await fetch(API+'?action=admin&pin='+encodeURIComponent(pw)).then(x=>x.json()).catch(()=>({error:'network'}));if(r.error){alert('Wrong passcode');return}}
+ else if(pw!==ADMIN_PIN){alert('Wrong passcode');return}
+ orgPin=pw;document.body.classList.add('org')};
 const cp=$('contactPopup');$('contactBtn').onclick=()=>cp.classList.add('show');$('closePopup').onclick=()=>cp.classList.remove('show');cp.onclick=e=>{if(e.target===cp)cp.classList.remove('show')};
-drawTeams();drawBoards();drawWild();
+async function init(){
+ if(API){try{const d=await fetch(API+'?action=list').then(r=>r.json());setData(d.teams||[],d.results||{})}catch(e){}}
+ else setData(load('paag_teams',[]),load('paag_results',{}));
+ drawTeams();drawBoards();drawWild()}
+init();
 </script>
 </body>
 </html>
